@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Honeypot Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+
+  <header>
+    <div class="pulse-dot"></div>
+    <h1>⬡ HoneypotOS / Threat Console</h1>
+    <nav class="nav">
+      <a href="/" class="active">Dashboard</a>
+      <a href="/mapview">World Map</a>
+      <a href="/attacks">Logs JSON</a>
+    </nav>
+    <div id="clock">--:--:--</div>
+  </header>
+
+  <div id="status-bar">
+    HONEYPOT ACTIVE &nbsp;·&nbsp; PORT 2222 &nbsp;·&nbsp; LOGGING TO honeypot_logs.json &nbsp;·&nbsp; REFRESHES EVERY 10s
+  </div>
+
+  <main>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Attacks</div>
+        <div class="stat-value" id="s-total">…</div>
+      </div>
+      <div class="stat-card danger">
+        <div class="stat-label">Brute Force</div>
+        <div class="stat-value" id="s-brute">…</div>
+      </div>
+      <div class="stat-card warn">
+        <div class="stat-label">Recon</div>
+        <div class="stat-value" id="s-recon">…</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Malware DL</div>
+        <div class="stat-value" id="s-malware">…</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Cmd Exec</div>
+        <div class="stat-value" id="s-cmdexec">…</div>
+      </div>
+      <div class="stat-card ok">
+        <div class="stat-label">Unique IPs</div>
+        <div class="stat-value" id="s-ips">…</div>
+      </div>
+      <div class="stat-card danger">
+        <div class="stat-label">Critical Threats</div>
+        <div class="stat-value" id="s-critical">…</div>
+      </div>
+      <div class="stat-card warn">
+        <div class="stat-label">Bots Detected</div>
+        <div class="stat-value" id="s-bots">…</div>
+      </div>
+    </div>
+
+    <div class="panels">
+
+      <div class="panel">
+        <div class="panel-header">
+          <span>Latest Attacks</span>
+          <span class="accent">LIVE</span>
+        </div>
+        <div class="panel-body" id="attack-list">
+          <div class="empty-state">Waiting for connections…</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span>Top Offenders</span>
+          <span class="accent">BY VOLUME</span>
+        </div>
+        <div class="panel-body" id="top-ips">
+          <div class="empty-state">No data yet…</div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <span>
+      API Endpoints:
+      <a href="/stats">/stats</a> &nbsp;·&nbsp;
+      <a href="/attacks">/attacks</a> &nbsp;·&nbsp;
+      <a href="/map">/map</a>
+    </span>
+    <span id="last-update">Last update: —</span>
+  </footer>
+
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

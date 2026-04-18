@@ -1,0 +1,765 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+/* ── CSS Variables ── */
+:root {
+  --bg:         #f0f2f5;
+  --surface:    #ffffff;
+  --surface2:   #f8f9fb;
+  --border:     #e2e6ea;
+  --accent:     #3b82f6;
+  --danger:     #ef4444;
+  --warn:       #f59e0b;
+  --ok:         #22c55e;
+  --purple:     #8b5cf6;
+  --text:       #1e293b;
+  --muted:      #64748b;
+  --light:      #94a3b8;
+  --shadow:     0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md:  0 4px 6px rgba(0,0,0,0.07);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 2rem;
+  height: 64px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+  animation: pulse 2s infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(34,197,94,0.2); }
+  50%       { box-shadow: 0 0 0 7px rgba(34,197,94,0.07); }
+}
+
+h1 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+h1 span { color: var(--accent); }
+
+/* ── Navigation ── */
+.nav {
+  margin-left: auto;
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.nav a {
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: all 0.15s;
+}
+
+.nav a:hover          { background: var(--bg); color: var(--text); }
+.nav a.active         { background: #eff6ff; color: var(--accent); font-weight: 600; }
+
+/* Clock */
+#clock {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: var(--bg);
+  padding: 0.35rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+/* ── Status Bar ── */
+#status-bar {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #1d4ed8;
+  padding: 0.5rem 2rem;
+  background: #eff6ff;
+  border-bottom: 1px solid #bfdbfe;
+}
+
+/* ── Main ── */
+main {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+}
+
+/* ── Stats Grid ── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem 1.2rem 1rem 1.4rem;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.stat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+/* Colored left border strip */
+.stat-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--accent);
+  border-radius: 10px 0 0 10px;
+}
+
+.stat-card.danger::before { background: var(--danger); }
+.stat-card.warn::before   { background: var(--warn); }
+.stat-card.ok::before     { background: var(--ok); }
+.stat-card.purple::before { background: var(--purple); }
+
+.stat-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.stat-card.danger .stat-value { color: var(--danger); }
+.stat-card.warn   .stat-value { color: var(--warn); }
+.stat-card.ok     .stat-value { color: var(--ok); }
+.stat-card.purple .stat-value { color: var(--purple); }
+
+/* ── Panels ── */
+.panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 900px) { .panels { grid-template-columns: 1fr; } }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+}
+
+.panel-header span:first-child {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.panel-header .accent {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: #eff6ff;
+  padding: 0.18rem 0.6rem;
+  border-radius: 20px;
+}
+
+.panel-body {
+  overflow-y: auto;
+  max-height: 400px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.panel-body::-webkit-scrollbar       { width: 4px; }
+.panel-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* ── Attack Log Rows ── */
+.log-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 120px 55px;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.12s;
+}
+
+.log-row:last-child { border-bottom: none; }
+.log-row:hover      { background: var(--surface2); }
+
+.log-ip {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.log-detail {
+  font-size: 0.78rem;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.log-detail small {
+  display: block;
+  font-size: 0.67rem;
+  color: var(--light);
+  margin-top: 1px;
+  font-family: 'Fira Code', monospace;
+}
+
+/* ── Attack Type Tags ── */
+.tag {
+  font-size: 0.62rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tag-brute_force       { background: #fee2e2; color: #dc2626; }
+.tag-recon             { background: #fef3c7; color: #d97706; }
+.tag-malware_download  { background: #ffedd5; color: #ea580c; }
+.tag-command_execution { background: #dbeafe; color: #2563eb; }
+.tag-unknown           { background: #f1f5f9; color: #64748b; }
+
+/* ── Threat Score Pills ── */
+.score-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.18rem 0.45rem;
+  border-radius: 20px;
+  text-align: center;
+  white-space: nowrap;
+  font-family: 'Fira Code', monospace;
+}
+
+.score-CRITICAL { background: #fee2e2; color: #dc2626; }
+.score-HIGH     { background: #ffedd5; color: #ea580c; }
+.score-MEDIUM   { background: #fef3c7; color: #d97706; }
+.score-LOW      { background: #dcfce7; color: #16a34a; }
+
+/* ── Top IPs Panel ── */
+.top-ip-row {
+  display: flex;
+  align-items: center;
+  padding: 0.65rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+  gap: 0.75rem;
+  transition: background 0.12s;
+}
+
+.top-ip-row:last-child { border-bottom: none; }
+.top-ip-row:hover      { background: var(--surface2); }
+
+.top-ip-rank {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--light);
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.top-ip-addr {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.78rem;
+  color: var(--accent);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar-wrap {
+  flex: 2;
+  background: var(--bg);
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #93c5fd);
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+.top-ip-count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  width: 30px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ── Empty State ── */
+.empty-state {
+  padding: 3rem 2rem;
+  text-align: center;
+  color: var(--light);
+  font-size: 0.8rem;
+}
+
+/* ── Footer ── */
+footer {
+  max-width: 1300px;
+  margin: 1rem auto 0;
+  padding: 1rem 2rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.72rem;
+  color: var(--light);
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
+footer a:hover { text-decoration: underline; }
+/* ============================================================
+   dashboard.css — Clean Simple Dashboard Styles
+   Honeypot IoT Security Project
+   Theme: Light & Clean with Blue accents
+   Fonts: Poppins (headings/body) + Fira Code (IPs/numbers)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+/* ── CSS Variables ── */
+:root {
+  --bg:         #f0f2f5;
+  --surface:    #ffffff;
+  --surface2:   #f8f9fb;
+  --border:     #e2e6ea;
+  --accent:     #3b82f6;
+  --danger:     #ef4444;
+  --warn:       #f59e0b;
+  --ok:         #22c55e;
+  --purple:     #8b5cf6;
+  --text:       #1e293b;
+  --muted:      #64748b;
+  --light:      #94a3b8;
+  --shadow:     0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md:  0 4px 6px rgba(0,0,0,0.07);
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Body ── */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 2rem;
+  height: 64px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Live green dot */
+.pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+  animation: pulse 2s infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(34,197,94,0.2); }
+  50%       { box-shadow: 0 0 0 7px rgba(34,197,94,0.07); }
+}
+
+h1 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+h1 span { color: var(--accent); }
+
+/* ── Navigation ── */
+.nav {
+  margin-left: auto;
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.nav a {
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: all 0.15s;
+}
+
+.nav a:hover          { background: var(--bg); color: var(--text); }
+.nav a.active         { background: #eff6ff; color: var(--accent); font-weight: 600; }
+
+/* Clock */
+#clock {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: var(--bg);
+  padding: 0.35rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+/* ── Status Bar ── */
+#status-bar {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #1d4ed8;
+  padding: 0.5rem 2rem;
+  background: #eff6ff;
+  border-bottom: 1px solid #bfdbfe;
+}
+
+/* ── Main ── */
+main {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+}
+
+/* ── Stats Grid ── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem 1.2rem 1rem 1.4rem;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.stat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+/* Colored left border strip */
+.stat-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--accent);
+  border-radius: 10px 0 0 10px;
+}
+
+.stat-card.danger::before { background: var(--danger); }
+.stat-card.warn::before   { background: var(--warn); }
+.stat-card.ok::before     { background: var(--ok); }
+.stat-card.purple::before { background: var(--purple); }
+
+.stat-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.stat-card.danger .stat-value { color: var(--danger); }
+.stat-card.warn   .stat-value { color: var(--warn); }
+.stat-card.ok     .stat-value { color: var(--ok); }
+.stat-card.purple .stat-value { color: var(--purple); }
+
+/* ── Panels ── */
+.panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 900px) { .panels { grid-template-columns: 1fr; } }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+}
+
+.panel-header span:first-child {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.panel-header .accent {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: #eff6ff;
+  padding: 0.18rem 0.6rem;
+  border-radius: 20px;
+}
+
+.panel-body {
+  overflow-y: auto;
+  max-height: 400px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.panel-body::-webkit-scrollbar       { width: 4px; }
+.panel-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* ── Attack Log Rows ── */
+.log-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 120px 55px;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.12s;
+}
+
+.log-row:last-child { border-bottom: none; }
+.log-row:hover      { background: var(--surface2); }
+
+.log-ip {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.log-detail {
+  font-size: 0.78rem;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.log-detail small {
+  display: block;
+  font-size: 0.67rem;
+  color: var(--light);
+  margin-top: 1px;
+  font-family: 'Fira Code', monospace;
+}
+
+/* ── Attack Type Tags ── */
+.tag {
+  font-size: 0.62rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tag-brute_force       { background: #fee2e2; color: #dc2626; }
+.tag-recon             { background: #fef3c7; color: #d97706; }
+.tag-malware_download  { background: #ffedd5; color: #ea580c; }
+.tag-command_execution { background: #dbeafe; color: #2563eb; }
+.tag-unknown           { background: #f1f5f9; color: #64748b; }
+
+/* ── Threat Score Pills ── */
+.score-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.18rem 0.45rem;
+  border-radius: 20px;
+  text-align: center;
+  white-space: nowrap;
+  font-family: 'Fira Code', monospace;
+}
+
+.score-CRITICAL { background: #fee2e2; color: #dc2626; }
+.score-HIGH     { background: #ffedd5; color: #ea580c; }
+.score-MEDIUM   { background: #fef3c7; color: #d97706; }
+.score-LOW      { background: #dcfce7; color: #16a34a; }
+
+/* ── Top IPs Panel ── */
+.top-ip-row {
+  display: flex;
+  align-items: center;
+  padding: 0.65rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+  gap: 0.75rem;
+  transition: background 0.12s;
+}
+
+.top-ip-row:last-child { border-bottom: none; }
+.top-ip-row:hover      { background: var(--surface2); }
+
+.top-ip-rank {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--light);
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.top-ip-addr {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.78rem;
+  color: var(--accent);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar-wrap {
+  flex: 2;
+  background: var(--bg);
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #93c5fd);
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+.top-ip-count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  width: 30px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ── Empty State ── */
+.empty-state {
+  padding: 3rem 2rem;
+  text-align: center;
+  color: var(--light);
+  font-size: 0.8rem;
+}
+
+/* ── Footer ── */
+footer {
+  max-width: 1300px;
+  margin: 1rem auto 0;
+  padding: 1rem 2rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.72rem;
+  color: var(--light);
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
+footer a:hover { text-decoration: underline; }

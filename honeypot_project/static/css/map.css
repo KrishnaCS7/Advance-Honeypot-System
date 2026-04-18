@@ -1,0 +1,172 @@
+/* ============================================================
+   map.css — World Map Page Styles
+   Honeypot IoT Security Project
+   ============================================================ */
+
+:root {
+  --bg:      #080c10;
+  --surface: #0d1117;
+  --border:  #1e2d3d;
+  --accent:  #00d9ff;
+  --muted:   #586069;
+  --text:    #c9d1d9;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Full viewport layout — map fills remaining height */
+html, body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Share Tech Mono', monospace;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ── */
+header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 2rem;
+  border-bottom: 1px solid var(--border);
+  background: #0d1117;
+  flex-shrink: 0;
+  z-index: 1000;
+  position: relative;
+}
+
+h1 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.2rem;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* ── Navigation ── */
+.nav {
+  margin-left: auto;
+  display: flex;
+  gap: 0.8rem;
+}
+
+.nav a {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+
+.nav a:hover,
+.nav a.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── Map Container ── */
+/* Takes all remaining vertical space */
+#map {
+  flex: 1;
+  filter: brightness(0.95) saturate(0.8);
+}
+
+/* ── Counter Overlay (top-left) ── */
+#counter {
+  position: absolute;
+  top: 75px;
+  left: 15px;
+  z-index: 999;
+  background: rgba(13, 17, 23, 0.92);
+  border: 1px solid var(--border);
+  padding: 0.6rem 1rem;
+  font-size: 0.75rem;
+  color: var(--accent);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+
+/* ── Legend Overlay (bottom-right) ── */
+.legend {
+  position: absolute;
+  bottom: 30px;
+  right: 15px;
+  z-index: 999;
+  background: rgba(13, 17, 23, 0.92);
+  border: 1px solid var(--border);
+  padding: 0.9rem 1.1rem;
+  font-size: 0.7rem;
+  backdrop-filter: blur(4px);
+  min-width: 180px;
+}
+
+.legend-title {
+  color: var(--muted);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.7rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.4rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.45rem;
+  color: var(--text);
+}
+
+.legend-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Colored dot for each attack type */
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Leaflet Popup Override (dark theme) ── */
+.leaflet-popup-content-wrapper {
+  background: #0d1117 !important;
+  border: 1px solid #1e2d3d !important;
+  border-radius: 3px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6) !important;
+  padding: 0 !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  color: #c9d1d9;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+}
+
+.leaflet-popup-tip {
+  background: #1e2d3d !important;
+}
+
+.leaflet-popup-close-button {
+  color: #586069 !important;
+  font-size: 16px !important;
+  padding: 4px 6px !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #00d9ff !important;
+}

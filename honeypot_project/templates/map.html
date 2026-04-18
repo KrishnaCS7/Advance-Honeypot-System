@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attack World Map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+  <link rel="stylesheet" href="/static/css/map.css">
+</head>
+<body>
+
+  <header>
+    <h1>⬡ Attack Origin Map</h1>
+    <nav class="nav">
+      <a href="/">Dashboard</a>
+      <a href="/mapview" class="active">World Map</a>
+    </nav>
+  </header>
+
+  <div id="counter">Loading attack origins…</div>
+
+  <div id="map"></div>
+
+  <div class="legend">
+    <div class="legend-title">ATTACK TYPE</div>
+    <div class="legend-item">
+      <div class="dot" style="background:#ff3b30; box-shadow:0 0 6px #ff3b30"></div>
+      Brute Force
+    </div>
+    <div class="legend-item">
+      <div class="dot" style="background:#ffcc00; box-shadow:0 0 6px #ffcc00"></div>
+      Recon
+    </div>
+    <div class="legend-item">
+      <div class="dot" style="background:#ff6b35; box-shadow:0 0 6px #ff6b35"></div>
+      Malware Download
+    </div>
+    <div class="legend-item">
+      <div class="dot" style="background:#00d9ff; box-shadow:0 0 6px #00d9ff"></div>
+      Command Execution
+    </div>
+    <div class="legend-item">
+      <div class="dot" style="background:#8b949e; box-shadow:0 0 6px #8b949e"></div>
+      Unknown
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="/static/js/map.js"></script>
+</body>
+</html>
