@@ -211,17 +211,7 @@ python honeypot.py
 
 > Real bots will start hitting port 22 within minutes of the VPS going live.
 
----
 
-## ⚠️ Legal Notice
-
-This tool is intended for **educational and research purposes only**.
-
-- Deploy only on infrastructure you **own** or have **explicit written authorization** to monitor
-- Honeypots capture real attacker data — handle responsibly and per local laws
-- Do not use to collect data on unauthorized networks
-
----
 
 ## 👤 Author
 
